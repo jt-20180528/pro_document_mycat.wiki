@@ -5,9 +5,11 @@
    缺点：不够稳定，单节点经常出现问题，并且压力会非常大，目前没有正式版，官网都不推荐成产使用。
 
    原理图：
-   https://github.com/jt-20180528/pro_document/blob/master/images/%E5%9B%BE%E7%89%871.jpg
-   
+
+   ![原理图](https://github.com/jt-20180528/pro_document/blob/master/images/%E5%9B%BE%E7%89%871.jpg)   
+
    官网：https://downloads.mysql.com/archives/proxy/
+
 
 2. Amoeba : 处于应用层和数据库之间，将应用传递过来的SQL语句经过分析后，将写的语句交给Master库执行，将读的语句路由到Slave库执行，也可做master读，看配置，已经做了多个读的负载均衡(轮询算法)，也可以进行水平扩展，以分担压力和提升可用性。
 
@@ -17,7 +19,10 @@
 
    原理图：
 
+   ![原理图](https://github.com/jt-20180528/pro_document/blob/master/images/%E5%9B%BE%E7%89%872.jpg)
+
    官网：https://sourceforge.net/projects/amoeba/
+
 
 3. 使用程序实现
 
@@ -31,9 +36,11 @@
       在同一个service中如果有读有写可以使用事务，但是只能使用其中一个数据源，读和写都在主库，但是目前项目中大多数都是读写都存在，所以 
       其实起不到多大作用，但是没有风险。
 
+
 4. 其他技术对比
 
    https://blog.csdn.net/kobejayandy/article/details/60869530
+
 
 5. Mycat技术可以选用
 
