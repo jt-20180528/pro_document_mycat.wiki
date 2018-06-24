@@ -5,6 +5,7 @@
    缺点：不够稳定，单节点经常出现问题，并且压力会非常大，目前没有正式版，官网都不推荐成产使用。
 
    原理图：
+   https://github.com/jt-20180528/pro_document/blob/master/images/%E5%9B%BE%E7%89%871.jpg
    
    官网：https://downloads.mysql.com/archives/proxy/
 
