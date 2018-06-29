@@ -2,9 +2,9 @@
 >mysql8.0或者mariadb10.0.33 1主2从<br>
 >mycat1.6.5<br>
 >后台使用springJpa进行架构测试<br>
->mycat官方API文档：![](http://www.mycat.io/document/Mycat_V1.6.0.pdf)
+>mycat官方API:   http://www.mycat.io/
 
-* ## 遇到的问题
+* ## 遇到的问题：
 ### 1. mycat读写分离配置错误，导致启动失败，主要配置的文件:<br>
 `server.xml`：主要是配置项目访问mycat服务的账号信息，系统信息配置、字符、缓存大小、zk切换等一些开关;<br>
 需要配置统一字符集设置：
