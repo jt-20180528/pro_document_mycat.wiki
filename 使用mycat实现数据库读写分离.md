@@ -1,7 +1,7 @@
 * ## 环境配置：<br>
 >mysql8.0或者mariadb10.0.33 1主2从<br>
->mycat1.6.5
->使用springJpa进行架构测试
+>mycat1.6.5<br>
+>后台使用springJpa进行架构测试
 
 * ## 遇到的问题
 ### 1. mycat读写分离配置错误，导致启动失败，主要配置的文件:<br>
@@ -50,7 +50,8 @@
 检查主从库是否同步正常，登陆从库，`show slave status\G`查看同步情况，同步正常之后再进行重启应用服务。
 
 ### 5. 程序当中出现database.tableName不存在的问题：<br>
-需要配置`server.xml`中：`<schema name="op" checkSQLschema="true" sqlMaxLimit="100" dataNode="dn1_op"/>`并把`checkSQLschema="true"`,会解析传过来的sql语句中的库名进行拼接转化查询。
+需要配置`server.xml`中：<br>
+`<schema name="op" checkSQLschema="true" sqlMaxLimit="100" dataNode="dn1_op"/>`并把`checkSQLschema="true"`,会解析传过来的sql语句中的库名进行拼接转化查询。
 
 ### 6. 在连接mycat时，地址栏配置，导致无法连接的问题：<br>
 `url: jdbc:mysql://192.168.0.*:8066/jt_test?useSSL=false`<br>
