@@ -10,8 +10,8 @@
                 `<property name="password">123456</property>`
                 `<property name="schemas">op</property>`
 `</user>`
-====
-schema.xml：主要配置主从库账号信息，读写分离配置，例如：<br>
+
+    schema.xml：主要配置主从库账号信息，读写分离配置，例如：<br>
 `<schema name="op" checkSQLschema="true" sqlMaxLimit="100" dataNode="dn1_op"/><br>`
 `<dataNode name="dn1_op" dataHost="dh1_op" database="op" /><br>`
 `<dataHost name="dh1_op" maxCon="1000" minCon="10" balance="1"<br>`
