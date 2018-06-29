@@ -1,7 +1,8 @@
 * ## 环境配置：<br>
 >mysql8.0或者mariadb10.0.33 1主2从<br>
 >mycat1.6.5<br>
->后台使用springJpa进行架构测试
+>后台使用springJpa进行架构测试<br>
+>mycat官方API文档：![](http://www.mycat.io/document/Mycat_V1.6.0.pdf)
 
 * ## 遇到的问题
 ### 1. mycat读写分离配置错误，导致启动失败，主要配置的文件:<br>
@@ -42,6 +43,7 @@
                 `</writeHost>`<br>
         `</dataHost>`<br>
 把`dbDriver='native'`改为`dbDriver='jdbc'`，并在`${mycatPath}/lib/`中添加mysql连接包，`mysql-connector-java-8.0.11.jar`，重启mycat就可以了。
+![](https://github.com/jt-20180528/pro_document/blob/master/images/mycat%E9%A9%B1%E5%8A%A8%E9%85%8D%E7%BD%AE.png)
 
 ### 3. 程序连接时，可能会出现，连接数据库失败，通讯失败，发送给数据库服务器的包没有任何返回，驱动没有接收到任何相应的错误：<br>
 检查端口号，连接账户名是否正确，mycat服务器，默认时8066端口。
