@@ -1,6 +1,6 @@
 # 使用mycat实现数据库读写分离
-* ### 遇到的问题
-1. ### mycat读写分离配置错误，导致启动失败，主要配置的文件:<br>
+* ## 遇到的问题
+### 1. mycat读写分离配置错误，导致启动失败，主要配置的文件:<br>
 `server.xml`：主要是配置项目访问mycat服务的账号信息，系统信息配置、字符、缓存大小、zk切换等一些开关;<br>
 需要配置统一字符集设置：
 `<system> <property name="charset">utf8</property> ... </system>`<br>
@@ -21,10 +21,37 @@
                 `<writeHost host="138_M1" url="jdbc:mysql://192.168.0.138:3306/" user="t_user1"`<br>
                                    `password="123456">`<br>
                         `<!-- can have multi read hosts -->`<br>
-                        `<readHost host="23_S1" url="jdbc:mysql://192.168.0.23:3306/" user="t_user1" password="123456" />`<br>
+                        `<readHost host="23_S1" url="jdbc:mysql://192.168.0.23:3306/" user="t_user1" password="***" />`<br>
                 `</writeHostbr>`<br>
-                `<!-- <writeHost host="hostM2" url="localhost:3316" user="root" password="123456"/> -->`<br>
-`</dataHost`<br>
+                `<!-- <writeHost host="hostM2" url="localhost:3316" user="root" password="***"/> -->`<br>
+`</dataHost>`<br>
 
+* ## 2. 配置修改之后可以正常启动mycat第三方客户端可以正常连接，但是应用程序无法连接，一直报mysql连接池初始化不成功，导致enetityManager的bean对象初始化失败，解决办法：<br>
+这个问题，其实使用的是mycat默认推荐的连接mysql的驱动类型，<br>
+在`server.xml`中：<br>
+`<dataHost name="dh2_jt_test" maxCon="1000" minCon="10" balance="1"`<br>
+                          `writeType="0" dbType="mysql" dbDriver="native" switchType="1"  slaveThreshold="100">`<br>
+                `<heartbeat>select user()</heartbeat>`<br>
+                `<writeHost host="138_M1" url="jdbc:mysql://192.168.0.138:3306/" user="t_user1"`<br>
+                                   `password="123456">`<br>
+                        `<readHost host="23_S1" url="jdbc:mysql://192.168.0.23:3306/" user="t_user1" password="123456" />`<br>
+                `</writeHost>`<br>
+        `</dataHost>`<br>
+把`dbDriver='native'`改为`dbDriver='jdbc'`，并在`${mycatPath}/lib/`中添加mysql连接包，`mysql-connector-java-8.0.11.jar`，重启mycat就可以了。
+
+* ## 3. 程序连接时，可能会出现，连接数据库失败，通讯失败，发送给数据库服务器的包没有任何返回，驱动没有接收到任何相应的错误：<br>
+检查端口号，连接账户名是否正确，mycat服务器，默认时8066端口。
+
+* ## 4. 连接成功，出现表不存在或者已存在错误：<br>
+检查主从库是否同步正常，登陆从库，`show slave status\G`查看同步情况，同步正常之后再进行重启应用服务。
+
+* ## 5. 程序当中出现database.tableName不存在的问题：<br>
+需要配置`server.xml`中：`<schema name="op" checkSQLschema="true" sqlMaxLimit="100" dataNode="dn1_op"/>`并把`checkSQLschema="true"`,会解析传过来的sql语句中的库名进行拼接转化查询。
+
+* ## 6. 在连接mycat时，地址栏配置，导致无法连接的问题：<br>
+`url: jdbc:mysql://192.168.0.*:8066/jt_test?useSSL=false`<br>
+`username: root1`<br>
+`password: ***`<br>
+`useSSL=false`,或者是`true`导致的问题，可以随时更改尝试。
 
    
