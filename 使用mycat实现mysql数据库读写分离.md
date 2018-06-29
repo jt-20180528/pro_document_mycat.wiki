@@ -13,18 +13,18 @@
 
  `schema.xml`：主要配置主从库账号信息，读写分离配置，例如：<br>
 `<schema name="op" checkSQLschema="true" sqlMaxLimit="100" dataNode="dn1_op"/>`<br>
-`<dataNode name="dn1_op" dataHost="dh1_op" database="op" /><br>`
-`<dataHost name="dh1_op" maxCon="1000" minCon="10" balance="1"<br>`
-                          `writeType="0" dbType="mysql" dbDriver="jdbc" switchType="1"  slaveThreshold="100"><br>`
-                `<heartbeat>select user()</heartbeat><br>`
-                `<!-- can have multi write hosts --><br>`
-                `<writeHost host="138_M1" url="jdbc:mysql://192.168.0.138:3306/" user="t_user1"<br>`
-                                   `password="123456"><br>`
-                        `<!-- can have multi read hosts --><br>`
-                        `<readHost host="23_S1" url="jdbc:mysql://192.168.0.23:3306/" user="t_user1" password="123456" /><br>`
-                `</writeHost><br>`
-                `<!-- <writeHost host="hostM2" url="localhost:3316" user="root" password="123456"/> --><br>`
-`</dataHost><br>`
+`<dataNode name="dn1_op" dataHost="dh1_op" database="op" />`<br>
+`<dataHost name="dh1_op" maxCon="1000" minCon="10" balance="1"`<br>
+                          `writeType="0" dbType="mysql" dbDriver="jdbc" switchType="1"  slaveThreshold="100">`<br>
+                `<heartbeat>select user()</heartbeat>`<br>
+                `<!-- can have multi write hosts -->`<br>
+                `<writeHost host="138_M1" url="jdbc:mysql://192.168.0.138:3306/" user="t_user1"`<br>
+                                   `password="123456">`<br>
+                        `<!-- can have multi read hosts -->`<br>
+                        `<readHost host="23_S1" url="jdbc:mysql://192.168.0.23:3306/" user="t_user1" password="123456" />`<br>
+                `</writeHostbr>`<br>
+                `<!-- <writeHost host="hostM2" url="localhost:3316" user="root" password="123456"/> -->`<br>
+`</dataHost`<br>
 
 
    
