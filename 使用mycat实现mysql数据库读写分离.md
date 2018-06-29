@@ -6,13 +6,13 @@
 `<system> <property name="charset">utf8</property> ... </system>`<br>
 并通过：`show variables like 'collation_%';show variables like 'character_set_%';`确认主、从、mycat三方的数据库字符集是否一致，不一致会导致中文乱码的一些问题。<br>
 应用登陆账号设置：<br>
-`<user name="root">`
-                `<property name="password">123456</property>`
-                `<property name="schemas">op</property>`
-`</user>`
+`<user name="root">`<br>
+                `<property name="password">123456</property>`<br>
+                `<property name="schemas">op</property>`<br>
+`</user>`<br>
 
  `schema.xml`：主要配置主从库账号信息，读写分离配置，例如：<br>
-`<schema name="op" checkSQLschema="true" sqlMaxLimit="100" dataNode="dn1_op"/><br>`
+`<schema name="op" checkSQLschema="true" sqlMaxLimit="100" dataNode="dn1_op"/>`<br>
 `<dataNode name="dn1_op" dataHost="dh1_op" database="op" /><br>`
 `<dataHost name="dh1_op" maxCon="1000" minCon="10" balance="1"<br>`
                           `writeType="0" dbType="mysql" dbDriver="jdbc" switchType="1"  slaveThreshold="100"><br>`
