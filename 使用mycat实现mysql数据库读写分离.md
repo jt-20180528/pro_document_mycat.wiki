@@ -1,6 +1,6 @@
 # 使用mycat实现数据库读写分离
 * ### 遇到的问题
-1. mycat读写分离配置错误，导致启动失败，主要配置的文件:<br>
+1. ### mycat读写分离配置错误，导致启动失败，主要配置的文件:<br>
 `server.xml`：主要是配置项目访问mycat服务的账号信息，系统信息配置、字符、缓存大小、zk切换等一些开关;<br>
 需要配置统一字符集设置：
 `<system> <property name="charset">utf8</property> ... </system>`<br>
@@ -11,7 +11,7 @@
                 `<property name="schemas">op</property>`
 `</user>`
 
-    schema.xml：主要配置主从库账号信息，读写分离配置，例如：<br>
+    `schema.xml`：主要配置主从库账号信息，读写分离配置，例如：<br>
 `<schema name="op" checkSQLschema="true" sqlMaxLimit="100" dataNode="dn1_op"/><br>`
 `<dataNode name="dn1_op" dataHost="dh1_op" database="op" /><br>`
 `<dataHost name="dh1_op" maxCon="1000" minCon="10" balance="1"<br>`
