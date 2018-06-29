@@ -42,7 +42,7 @@
                         `<readHost host="23_S1" url="jdbc:mysql://192.168.0.23:3306/" user="t_user1" password="123456" />`<br>
                 `</writeHost>`<br>
         `</dataHost>`<br>
-把`dbDriver='native'`改为`dbDriver='jdbc'`，并在`${mycatPath}/lib/`中添加mysql连接包，`mysql-connector-java-8.0.11.jar`，重启mycat就可以了。
+把`dbDriver='native'`改为`dbDriver='jdbc'`，并在`${mycatPath}/lib/`中添加mysql驱动包，`mysql-connector-java-8.0.11.jar`，重启mycat就可以了。
 ![](https://github.com/jt-20180528/pro_document/blob/master/images/mycat%E9%A9%B1%E5%8A%A8%E9%85%8D%E7%BD%AE.png)
 
 ### 3. 程序连接时，可能会出现，连接数据库失败，通讯失败，发送给数据库服务器的包没有任何返回，驱动没有接收到任何相应的错误：<br>
