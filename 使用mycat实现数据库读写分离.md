@@ -66,4 +66,18 @@
 
 ### 8. 主从库没有配置不区分表明大小写设置，导致表找不到的错误：<br>
 需要在主从库的`my.cnf`中配置 ：`lower_case_table_names=1`不区分大小写。
-   
+
+### 9. 对接公司项目【spring+springJpa+dubbo】时，出现错误：<br>
+`can't fetch sequnce in db,sequnce :T_LOTTERY_NUMBER detail:java.io.UnsupportedEncodingException: unsupported yet`<br>
+前提：已经根据官方文档配置了使用数据库主键自增的方式，多次运行发现还会出现上述异常。<br>
+通过多次尝试，是因为在配置文件`schema.xml`中设置了`dbDvive="jdbc" `应改为` dbDvive="native"`就可以了，之前没有配置主键自增就无法启动连接，配置了主键自增就可以。<br>
+相关主键自增方式的配置地址：https://blog.csdn.net/yelllowcong/article/details/79073608
+
+### 10. 对接公司项目时，调用方法出现错误：<br>
+`Out of range value for column ‘id’ at row 1`
+是因为在配置文件`server.xml`中：<br>
+需要正确配置：`<property name="sequnceHandlerType">1</property>`
+
+### 11. 对接公司项目时，出现错误：<br>
+`mycat sequnce err.io.mycat.config.util.ConfigException: can’t find definition for sequence :table`
+需要在配置文件：`sequence_db_conf.properties`中配置：`TABLE=dn1`
