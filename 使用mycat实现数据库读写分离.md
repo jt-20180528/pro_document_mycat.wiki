@@ -74,10 +74,10 @@
 相关主键自增方式的配置地址：https://blog.csdn.net/yelllowcong/article/details/79073608
 
 ### 10. 对接公司项目时，调用方法出现错误：<br>
-`Out of range value for column ‘id’ at row 1`
+`Out of range value for column ‘id’ at row 1`<br>
 是因为在配置文件`server.xml`中：<br>
 需要正确配置：`<property name="sequnceHandlerType">1</property>`
 
 ### 11. 对接公司项目时，出现错误：<br>
-`mycat sequnce err.io.mycat.config.util.ConfigException: can’t find definition for sequence :table`
+`mycat sequnce err.io.mycat.config.util.ConfigException: can’t find definition for sequence :table`<br>
 需要在配置文件：`sequence_db_conf.properties`中配置：`TABLE=dn1`
