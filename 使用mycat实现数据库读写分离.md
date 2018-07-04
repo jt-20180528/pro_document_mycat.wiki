@@ -88,7 +88,7 @@
 `com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: can't find table define in schema ODDS schema:op`<br>
 
 解决办法：<br>
-设置主从库不区分表明大小写，经测试已经生效，但仅仅在用于表明，列明大写则不识别，未解决，还在看。
+设置主从库不区分表明大小写，经测试已经生效，但仅仅在用于表明，列明大写则不识别，经测试是需要在大写的表名前添加数据库名即可，但是经过调试，又可以了。
 
 ### 13. mycat有时对mysql内置函数不能够识别，比如`now();`在sql语句中出现，则认为是未定义的函数，报错不执行。<br>
 经查看和尝试，发现是可以执行的，这种情况属于偶发情况出现，未解决，暂时跳过。
