@@ -81,3 +81,14 @@
 ### 11. 对接公司项目时，出现错误：<br>
 `mycat sequnce err.io.mycat.config.util.ConfigException: can’t find definition for sequence :table`<br>
 需要在配置文件：`sequence_db_conf.properties`中配置：`TABLE=dn1`
+
+### 12. 对接公司项目出现的错误，不能执行列明为大写的sql语句，mycat无法识别：<br>
+错误详情：<br>
+`ERROR druid.sql.Statement - {conn-10006, pstmt-20036} execute error. select id, CONCAT(GAME_ID) as gameId,room_name as roomName,TOPIC as topic, ROOM_CODE as roomCode,BET_MAX as betMax,BET_MIN as betMin,LIMIT_AMOUNT as limitAmount,ODDS as odds from t_room where TENANT_CODE = ? AND available=1 ORDER BY sort DESC`
+`com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: can't find table define in schema ODDS schema:op`<br>
+
+解决办法：<br>
+设置主从库不区分表明大小写，经测试已经生效，但仅仅在用于表明，列明大写则不识别，未解决，还在看。
+
+### 13. mycat有时对mysql内置函数不能够识别，比如`now();`在sql语句中出现，则认为是未定义的函数，报错不执行。<br>
+经查看和尝试，发现是可以执行的，这种情况属于偶发情况出现，未解决，暂时跳过。
