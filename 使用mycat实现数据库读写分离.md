@@ -88,7 +88,17 @@
 `com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: can't find table define in schema ODDS schema:op`<br>
 
 解决办法：<br>
-设置主从库不区分表明大小写，经测试已经生效，但仅仅在用于表明，列明大写则不识别，经测试是需要在大写的表名前添加数据库名即可，但是经过调试，又可以了。
+设置主从库不区分表明大小写，经测试已经生效，但仅仅在用于表明，列明大写则不识别，经测试是需要在大写的表名前添加数据库名即可，但是经过调试，又可以了,原环境是在mycat server.xml中配置了两个租户，都有同一张表，导致偶尔出现串库的现象，虽然官方文档说，账户对应的逻辑库不会有影响，但是测试中发现还是会有影响，建议多租户中尽量不要配置相同的表，或者直接使用单租户。
 
 ### 13. mycat有时对mysql内置函数不能够识别，比如`now();`在sql语句中出现，则认为是未定义的函数，报错不执行。<br>
 经查看和尝试，发现是可以执行的，这种情况属于偶发情况出现，未解决，暂时跳过。
+
+### 14. 查询结果集很大，但是只返回100条记录，发现数据不一致：<br>
+经查看是因为在`server.xml`文件中：配置了`<schema name="op" checkSQLschema="false" sqlMaxLimit="100" dataNode="dn1_op">`<br>
+`sqlMaxLimit="100"`则过滤了100条记录，如果需要返回所有记录，则刪除掉属性。
+
+### 15. 同一台服务器上安装了多个mysql服务，修改`my.cnf`配置文件的名称，使用`${init.d}/mysql start`启动，导致`show master status;`为空：<br>
+如果在同一个liunx上安装多个mysql，并修改了端口号和`my.cnf`名称，则需要使用自定义脚本启动，不能使用官方的启动脚本【有问题】，启动时，指定配置文件，例如：``./mysqld_safe --defaults-file=/etc/my3306-master.cnf &``
+
+### 16. mysql数据库时间不一致，没有建立时间同步服务器，导致select now()的时间跟当前时间不一致：<br>
+建立ntp服务器，把主从服务器的时间进行同步即可。
