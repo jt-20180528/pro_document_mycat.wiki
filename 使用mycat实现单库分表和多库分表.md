@@ -3,7 +3,7 @@
  > 2. mycat只支持的mysql的版本是5.5和5.6，因此高版本很多不支持;
 
 * ## 测试过程中遇到的问题：<br>
-  ### 1. 使用单库分表测试，比如把t_user表分为10张表，在配置文件`schema.xml`中，已经配置了： 
+### 1. 使用单库分表测试，比如把t_user表分为10张表，在配置文件`schema.xml`中，已经配置了： 
 `<schema name="jt_test" checkSQLschema="false" dataNode="dn1">   `<br>
   `<table name="t_user" primaryKey="id" autoIncrement="true" subTables="t_user$1-10" rule="mod-long" dataNode="dn1"/>`<br>
 `</schema>`<br>
