@@ -22,7 +22,26 @@
 
 ### 5. 在分库分表当中，单库只需根据id均衡分表就可以了，但是需要提前创建好表使用`subTables="t_user-10"`标注好，配置好`rule.xml`文件，在多库分表中可能需要分库进行创建，这时候只需要创建好数据库，使用多个dataNode节点就可以了，比如根据时间分表。
 
-### 6. 对比mycat1.6-release和1.6.5-release测试结果：
+### 6. mycat1.6-release可以做根据时间分库分表，例如`t_bet_order`表根据指定字段分3个表，因为这种分表必须分库所有分为3个库：<br>
+具体配置：<br>
+1. `schema.xml`<br>
+`<schema name="op" checkSQLschema="false" dataNode="dn1_op">`<br>
+`<table name="t_bet_order" dataNode="dn1_op,dn2_op,dn3_op" rule="sharding-by-date"/>`<br>
+`</schema>`<br>
+`<dataNode name="dn1_op" dataHost="dh1_23" database="op" />`<br>
+`<dataNode name="dn2_op" dataHost="dh1_23" database="op1" />`<br>
+`<dataNode name="dn3_op" dataHost="dh1_23" database="op2" />`<br>
+2. `rule.xml`<br>
+`<tableRule name="sharding-by-date">`<br>
+      `<rule>`<br>
+        `<columns>BET_TIME</columns>`<br>
+        `<algorithm>sharding-by-date</algorithm>`<br>
+      `</rule>`<br>
+   `</tableRule>`<br>
+`<function name="sharding-by-date" class="io.mycat.route.function.PartitionByDate">`<br>
+                `<property name="dateFormat">yyyy-MM-dd</property>`<br>
+                 `<property name="sBeginDate">2018-07-01</property>`<br>
+                `<property name="sPartionDay">10</property>`<br>
+        `</function>`<br>
 
-
-测试过程中，`mycat-1.6-release`不支持id均衡分表和根据时间分表
+注：不要在schema 标签中添加 primaryKey="ID" autoIncrement="true" 否则会插入很慢
