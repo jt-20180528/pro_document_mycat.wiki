@@ -41,3 +41,5 @@
 `RETURN mycat_seq_currval(seq_name);`<br>
 `END$$`<br>
 `DELIMITER ;`<br>
+
+## 其中`DELIMITER $$`和`DELIMITER ;`之间的空格都不能少，否则会出错！
